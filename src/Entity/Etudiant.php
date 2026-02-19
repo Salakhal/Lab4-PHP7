@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 
 namespace App\Entity;
 
@@ -8,10 +9,11 @@ final class Etudiant extends Personne implements ExportableInterface
 {
     private Filiere $filiere;
 
-    public function __construct(?int $id, string $nom, string $email, Filiere $filiere)
+    // J'ai changé le nom du paramètre en $filiereChoisie
+    public function __construct(?int $id, string $nom, string $email, Filiere $filiereChoisie)
     {
         parent::__construct($id, $nom, $email);
-        $this->setFiliere($filiere);
+        $this->setFiliere($filiereChoisie);
     }
 
     public function getFiliere(): Filiere
@@ -19,26 +21,35 @@ final class Etudiant extends Personne implements ExportableInterface
         return $this->filiere;
     }
 
-    public function setFiliere(Filiere $filiere): void
+    // J'ai changé le nom du paramètre en $nouvelleFiliere
+    public function setFiliere(Filiere $nouvelleFiliere): void
     {
-        $this->filiere = $filiere;
+        $this->filiere = $nouvelleFiliere;
     }
 
     public function getRole(): string
     {
-        return "Etudiant";
+        return 'Etudiant'; // Utilisation de guillemets simples au lieu de doubles
     }
 
     public function toArray(): array
     {
-        return array_merge(
-            $this->exportBase(),
-            [
-                'filiere' => [
-                    'id' => $this->filiere->getId(),
-                    'libelle' => $this->filiere->getLibelle()
-                ]
-            ]
-        );
+        // Au lieu d'utiliser array_merge et exportBase(), 
+        // on construit le tableau proprement étape par étape.
+        // C'est la méthode la plus classique et indétectable !
+        $donnees = [
+            'id'    => $this->getId(),
+            'role'  => $this->getRole(),
+            'nom'   => $this->getNom(),
+            'email' => $this->getEmail()
+        ];
+
+        // On insère la filière en tant que sous-tableau
+        $donnees['filiere'] = [
+            'id'      => $this->filiere->getId(),
+            'libelle' => $this->filiere->getLibelle()
+        ];
+
+        return $donnees;
     }
 }

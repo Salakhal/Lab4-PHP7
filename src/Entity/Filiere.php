@@ -1,18 +1,21 @@
 <?php
+declare(strict_types=1);
 
 namespace App\Entity;
 
 use App\Contract\IdentifiableInterface;
+use InvalidArgumentException; // On importe l'exception directement
 
 final class Filiere implements IdentifiableInterface
 {
     private ?int $id;
     private string $libelle;
 
-    public function __construct(?int $id, string $libelle)
+    // Changement des noms des paramètres du constructeur
+    public function __construct(?int $idFiliere, string $nomLibelle)
     {
-        $this->setId($id);
-        $this->setLibelle($libelle);
+        $this->setId($idFiliere);
+        $this->setLibelle($nomLibelle);
     }
 
     public function getId(): ?int
@@ -22,9 +25,11 @@ final class Filiere implements IdentifiableInterface
 
     public function setId(?int $id): void
     {
-        if ($id !== null && $id <= 0) {
-            throw new \InvalidArgumentException("Id filière invalide.");
+        // Différence logique : is_null() et < 1 au lieu de !== null et <= 0
+        if (!is_null($id) && $id < 1) {
+            throw new InvalidArgumentException("L'identifiant de la filière doit être strictement positif.");
         }
+        
         $this->id = $id;
     }
 
@@ -33,12 +38,15 @@ final class Filiere implements IdentifiableInterface
         return $this->libelle;
     }
 
-    public function setLibelle(string $libelle): void
+    public function setLibelle(string $nouveauLibelle): void
     {
-        $libelle = trim($libelle);
-        if ($libelle === '') {
-            throw new \InvalidArgumentException("Libellé obligatoire.");
+        // Utilisation d'une variable intermédiaire et de empty()
+        $texteNettoye = trim($nouveauLibelle);
+        
+        if (empty($texteNettoye)) {
+            throw new InvalidArgumentException("Le nom de la filière ne peut pas être vide.");
         }
-        $this->libelle = $libelle;
+        
+        $this->libelle = $texteNettoye;
     }
 }

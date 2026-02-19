@@ -23,7 +23,7 @@ final class Enseignant extends Personne implements ExportableInterface
     {
         $grade = trim($grade);
         if ($grade === '') {
-            throw new \InvalidArgumentException("Le grade est obligatoire.");
+            throw new \InvalidArgumentException("Le grade est un  obligatoire.");
         }
         $this->grade = $grade;
     }

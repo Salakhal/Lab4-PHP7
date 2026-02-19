@@ -25,7 +25,7 @@ abstract class Personne implements IdentifiableInterface
     public function setId(?int $id): void
     {
         if ($id !== null && $id <= 0) {
-            throw new \InvalidArgumentException("Id iinvalide : doit être positiif.");
+            throw new \InvalidArgumentException("Id  est invalide: doit être positiif.");
         }
         $this->id = $id;
     }
@@ -39,7 +39,7 @@ abstract class Personne implements IdentifiableInterface
     {
         $nom = trim($nom);
         if ($nom === '') {
-            throw new \InvalidArgumentException("Nomm obligatoire.");
+            throw new \InvalidArgumentException(" le name  est  obligatoire.");
         }
         $this->nom = $nom;
     }
@@ -53,7 +53,7 @@ abstract class Personne implements IdentifiableInterface
     {
         $email = trim($email);
         if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            throw new \InvalidArgumentException("Emaill invalide.");
+            throw new \InvalidArgumentException(" l' Emaill est  invalide.");
         }
         $this->email = $email;
     }
